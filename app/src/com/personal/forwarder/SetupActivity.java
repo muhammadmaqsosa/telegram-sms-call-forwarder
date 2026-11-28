@@ -29,7 +29,7 @@ public class SetupActivity extends Activity {
     private TextView s1, s2, s3, s4, s5, s6, s7;
     private EditText tokenField;
     private Button bSave, bDetect, bTest, bStart, bStop;
-    private Switch swNotif;
+    private Switch swNotif, swSms;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private String lastErr2 = "", lastErr3 = "", lastErr4 = "";
     private boolean busy3 = false, busy4 = false;
@@ -121,8 +121,8 @@ public class SetupActivity extends Activity {
         root.addView(head);
 
         root.addView(title(T.t("١) الصلاحيات", "1) Permissions")));
-        root.addView(note(T.t("سيطلب التطبيق الآن كل الصلاحيات دفعة واحدة: استقبال الرسائل (للتنبيه فقط)، حالة الهاتف، سجل المكالمات، جهات الاتصال، والإشعارات. اضغط \"السماح\" على كل واحدة.",
-                "The app now asks for all permissions together: receive SMS (alert only), phone state, call log, contacts and notifications. Tap \"Allow\" on each.")));
+        root.addView(note(T.t("سيطلب التطبيق الآن كل الصلاحيات دفعة واحدة: استقبال الرسائل، حالة الهاتف، سجل المكالمات، جهات الاتصال، والإشعارات. اضغط \"السماح\" على كل واحدة.",
+                "The app now asks for all permissions together: receive SMS, phone state, call log, contacts and notifications. Tap \"Allow\" on each.")));
         root.addView(button(T.t("طلب كل الصلاحيات", "Request all permissions"), new View.OnClickListener() {
             public void onClick(View v) { requestPermissions(perms(), 100); }
         }));
@@ -131,6 +131,18 @@ public class SetupActivity extends Activity {
         }));
         s1 = status();
         root.addView(s1);
+
+        swSms = new Switch(this);
+        swSms.setText(T.t("إرسال نص رسائل SMS إلى تيليغرام", "Forward SMS text to Telegram"));
+        swSms.setChecked(Store.smsBody(this));
+        swSms.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton v, boolean on) {
+                Store.p(SetupActivity.this).edit().putBoolean("sms_body", on).apply();
+            }
+        });
+        root.addView(swSms);
+        root.addView(note(T.t("\u26A0 محادثات بوت تيليغرام غير مشفّرة طرفاً لطرف، وقد تحوي الرسائل رموز تحقق. إذا أطفأت الخيار يصلك تنبيه بالمرسل والوقت فقط.",
+                "\u26A0 Telegram bot chats are not end-to-end encrypted and SMS may contain verification codes. If you turn this off you get only an alert with sender and time.")));
 
         root.addView(title(T.t("٢) توكن البوت", "2) Bot token")));
         root.addView(note(T.t("أنشئ بوتاً من @BotFather في تيليغرام والصق التوكن هنا. يبقى التوكن على هذا الجهاز فقط.",

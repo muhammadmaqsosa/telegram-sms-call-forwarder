@@ -10,12 +10,13 @@ public class Formatter {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(ms));
     }
 
-    /** Alert only. The message body is deliberately never forwarded. */
-    public static String sms(String sender, long ms) {
-        return "\uD83D\uDCE9 " + T.t("وصلت رسالة جديدة (النص غير مُرسل)", "New SMS received (text not forwarded)")
+    /** SMS forward. With includeBody=false only an alert (sender and time) is produced. */
+    public static String sms(String sender, String body, long ms, boolean includeBody) {
+        String s = "\uD83D\uDCE9 " + (includeBody ? T.t("رسالة SMS جديدة", "New SMS") : T.t("وصلت رسالة جديدة (النص غير مُرسل)", "New SMS received (text not forwarded)"))
                 + "\n" + T.t("من: ", "From: ") + sender
-                + "\n" + T.t("الوقت: ", "Time: ") + time(ms)
-                + "\n" + T.t("افتح الرسالة على الهاتف نفسه.", "Open the message on the phone itself.");
+                + "\n" + T.t("الوقت: ", "Time: ") + time(ms);
+        if (includeBody) return s + "\n\n" + body;
+        return s + "\n" + T.t("افتح الرسالة على الهاتف نفسه.", "Open the message on the phone itself.");
     }
 
     public static String call(String kind, String number, String name, long ms) {

@@ -3,3 +3,4 @@ out/
 *.keystore
 keystore-password*
 telegram-forwarder.apk
+*.idsig

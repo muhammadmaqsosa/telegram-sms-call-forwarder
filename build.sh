@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 rm -rf out && mkdir -p out/compiled out/gen out/classes out/dex
 "$BT/aapt2" compile --dir app/res -o out/compiled
 "$BT/aapt2" link -o out/base.apk -I "$AJ" --manifest app/AndroidManifest.xml --java out/gen \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 4 --version-name 1.3 out/compiled/*.flat
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 5 --version-name 1.4 out/compiled/*.flat
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -bootclasspath "$AJ" -d out/classes $(find app/src out/gen -name '*.java')
 "$BT/d8" --release --min-api 24 --lib "$AJ" --output out/dex $(find out/classes -name '*.class')
 cp out/base.apk out/unsigned.apk && (cd out/dex && zip -q ../unsigned.apk classes.dex)

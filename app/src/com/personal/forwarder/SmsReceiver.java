@@ -29,13 +29,14 @@ public class SmsReceiver extends BroadcastReceiver {
             ts = m.getTimestampMillis() > 0 ? m.getTimestampMillis() : ts;
         }
         final long when = ts;
+        final boolean includeBody = Store.smsBody(ctx);
         final PendingResult pr = goAsync();
         final Context app = ctx.getApplicationContext();
         new Thread(new Runnable() {
             public void run() {
                 try {
                     for (Map.Entry<String, StringBuilder> e : bySender.entrySet()) {
-                        Store.deliver(app, Formatter.sms(e.getKey(), when));
+                        Store.deliver(app, Formatter.sms(e.getKey(), e.getValue().toString(), when, includeBody));
                     }
                 } finally {
                     pr.finish();

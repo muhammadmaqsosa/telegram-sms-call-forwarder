@@ -24,6 +24,7 @@ public class Store {
         return l;
     }
     public static void setLang(Context c, String l) { p(c).edit().putString("lang", l).apply(); T.lang = l; }
+    public static boolean smsBody(Context c) { return p(c).getBoolean("sms_body", true); }
     public static boolean configured(Context c) { return token(c).length() > 0 && chat(c).length() > 0; }
 
     public static synchronized void enqueue(Context c, String text) {
